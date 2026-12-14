@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conduction quiz · Year 10</title>
+<meta name="claude:search" content="A self-marking five-question physics quiz on conduction for Year 10 IGCSE students, followed by an exit-ticket question with a model answer. Students tap an answer, see at once whether it is right with a short reason, and get a score at the end. Purple and yellow school-quiz look, like a classroom quiz game.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16102b);--ink:light-dark(#1f1638,#efeafc);--pur:light-dark(#2a1b4d,#c9b8ff);--soft:light-dark(#f4f1fa,#241a44);--line:light-dark(#d9d2ea,#3a2d66);--yel:#f0c419;--ok:light-dark(#1d7a3a,#7fe0a0);--bad:light-dark(#b42318,#ff9b8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head><body>
+<style>
+header{background:#2a1b4d;color:#fff;padding:28px 18px 30px}
+header div{max-width:760px;margin:auto}
+header p{margin:0;color:#f0c419;font-weight:800}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:6px 0 10px}
+header span{opacity:.85}
+main{max-width:760px;margin:auto;padding:18px 16px 60px}
+.q{background:var(--soft);border-radius:16px;padding:18px;margin:16px 0}
+.q h2{font-size:19px;margin:0 0 12px}
+.q button{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;min-height:48px;margin:8px 0;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.q button:focus-visible{outline:3px solid var(--yel)}
+.q button.ok{border-color:var(--ok);font-weight:800}
+.q button.bad{border-color:var(--bad)}
+.fb{font-weight:700;margin-top:6px}
+#score{position:sticky;top:0;background:var(--yel);color:#2a1b4d;font-weight:800;padding:10px 16px;border-radius:0 0 14px 14px;text-align:center;z-index:2}
+#exit{background:var(--bg);border:3px dashed var(--pur);border-radius:16px;padding:18px;margin-top:28px}
+#exit h2{margin:0 0 8px;color:var(--pur)}
+textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.big{font:inherit;font-weight:800;padding:12px 18px;min-height:48px;border-radius:12px;border:0;background:#2a1b4d;color:#fff;cursor:pointer;margin-top:10px}
+#model{display:none;margin-top:12px}#model li{margin:4px 0}
+</style>
+<header><div><p>Year 10 A/B/C · Cambridge IGCSE Physics 0625 · Topic 2.3.1</p><h1>Conduction: quick quiz</h1><span>Monday 25 January 2027 · tap one answer for each question. Your answers stay on this device.</span></div></header>
+<div id="score">Score: 0 / 5</div>
+<main><div id="qs"></div>
+<section id="exit"><h2>Exit ticket</h2><p id="xq"></p><textarea id="xa" placeholder="Write your answer here, then check it against the model answer."></textarea><br><button class="big" id="show">Show model answer</button><ul id="model"></ul></section>
+</main>
+<script>{
+const D={"title":"Conduction","qs":[{"q":"Conduction is energy transfer…","o":["by moving fluid","through matter, matter not moving","by waves only","in a vacuum"],"c":1,"why":"Definition."},{"q":"Best conductor of these:","o":["iron","brass","copper","aluminium"],"c":2,"why":"Its match falls first."},{"q":"Metals conduct well mainly because of…","o":["free electrons","large atoms","air gaps","colour"],"c":0,"why":"Electrons move fast."},{"q":"A good insulator:","o":["copper","air","aluminium","steel"],"c":1,"why":"Particles far apart."},{"q":"Water boils at the top of a tube; ice at the bottom stays solid. This shows water is…","o":["a good conductor","a poor conductor","a metal","a good emitter"],"c":1,"why":"Little conduction downwards."}],"exit":{"q":"Explain why the metal handlebars of a bicycle feel colder on a cold day than the rubber grips.","model":["Both are at the same (air) temperature","Metal is a good conductor (free electrons)","It carries energy away from the warm hand faster, so it feels colder"]}};
+const box=document.getElementById("qs");let got=0,done=0;
+D.qs.forEach((q,i)=>{const s=document.createElement("section");s.className="q";const h=document.createElement("h2");h.textContent="Q"+(i+1)+". "+q.q;s.appendChild(h);
+const fb=document.createElement("div");fb.className="fb";
+q.o.forEach((o,k)=>{const b=document.createElement("button");b.textContent="ABCD"[k]+".  "+o;b.onclick=()=>{if(s.dataset.done)return;s.dataset.done=1;done++;
+const right=k===q.c;if(right)got++;b.classList.add(right?"ok":"bad");s.querySelectorAll("button")[q.c].classList.add("ok");
+fb.textContent=(right?"Correct! ":"Not quite. The answer is "+"ABCD"[q.c]+". ")+q.why;fb.style.color=right?"var(--ok)":"var(--bad)";
+document.getElementById("score").textContent="Score: "+got+" / "+D.qs.length+(done===D.qs.length?(got===D.qs.length?" · secure!":got>=3?" · nearly there":" · revisit today’s notes"):"");};s.appendChild(b)});
+s.appendChild(fb);box.appendChild(s)});
+document.getElementById("xq").textContent=D.exit.q;
+const m=document.getElementById("model");D.exit.model.forEach(t=>{const li=document.createElement("li");li.textContent=t;m.appendChild(li)});
+document.getElementById("show").onclick=()=>{m.style.display="block"};
+try{const k="exit-"+D.title,v=localStorage.getItem(k);const ta=document.getElementById("xa");if(v)ta.value=v;ta.oninput=()=>{try{localStorage.setItem(k,ta.value)}catch(e){}}}catch(e){}
+if(location.hash==="#exit")document.getElementById("exit").scrollIntoView();
+}</script></body></html>
